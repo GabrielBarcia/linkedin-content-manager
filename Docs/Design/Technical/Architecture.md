@@ -58,8 +58,9 @@ The project root separates the backend and frontend into completely isolated, in
 
 ```
 /
-  /backend                        ← FastAPI Python Application
-    /app
+  /apps
+    /backend                        ← FastAPI Python Application
+      /app
       /api                        ← FastAPI Route Routers
         requirements.py
         solutions.py
@@ -81,8 +82,8 @@ The project root separates the backend and frontend into completely isolated, in
     requirements.txt
     run.py                        ← Uvicorn server entrypoint
 
-  /frontend                       ← Next.js Application
-    /src
+    /frontend                       ← Next.js Application
+      /src
       /app
         layout.tsx
         page.tsx                  ← Main Dashboard Route
@@ -113,10 +114,10 @@ The project root separates the backend and frontend into completely isolated, in
 ### 2.1 Key Structural Decisions
 
 **Boundary Enforcement:**
-The frontend code (`/frontend`) has no access to the Python code (`/backend`). They can only communicate via localhost HTTP requests. This strictly models production microservices.
+The frontend code (`/apps/frontend`) has no access to the Python code (`/apps/backend`). They can only communicate via localhost HTTP requests. This strictly models production microservices.
 
 **Services Layer Isolation:**
-FastAPI route functions within `/backend/app/api` must primarily handle inbound parsing, pass execution directly to `/backend/app/services`, and return a standard HTTP response. The route function is not the place to embed a 50-line LLM prompt API call—that belongs in `llm_orchestrator.py`. This ensures we can independently test LLM logic without simulating HTTP requests.
+FastAPI route functions within `/apps/backend/app/api` must primarily handle inbound parsing, pass execution directly to `/apps/backend/app/services`, and return a standard HTTP response. The route function is not the place to embed a 50-line LLM prompt API call—that belongs in `llm_orchestrator.py`. This ensures we can independently test LLM logic without simulating HTTP requests.
 
 ---
 

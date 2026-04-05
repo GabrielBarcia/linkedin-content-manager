@@ -12,9 +12,8 @@ build/
 __pycache__/
 *.py[cod]
 *$py.class
-src/backend/venv
-frontend/node_modules/
-backend/venv/
+apps/backend/venv/
+apps/frontend/node_modules/
 
 # Docker
 .docker/

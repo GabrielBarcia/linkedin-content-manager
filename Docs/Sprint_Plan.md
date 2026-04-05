@@ -12,7 +12,7 @@
 *   **UI:** Create the generic Next.js `<Layout>` component (Sidebar, Header) based on `dashboard.html`.
 
 ### Sprint 2: Database Initialization & Pipeline API
-**Goal:** Configure the state machine for the Drafts.
+*(Complete)* **Goal:** Configure the state machine for the Drafts.
 *   **Scope:** Implement `schema.sql` via Python `asyncpg`.
 *   **API:** Build `GET /pipeline/drafts` and `PUT /pipeline/drafts/{id}/status`.
 

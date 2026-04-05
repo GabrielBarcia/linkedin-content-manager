@@ -86,6 +86,7 @@ Use this template for all `Docs/sprint{N}.md` files. Do not deviate from the str
 - [ ] `Docs/sprint{N}_qa_review.md` written and complete
 - [ ] `Docs/sprint{N}_bug_report.md` written — no open P0 bugs
 - [ ] All deferred P1/P2 items listed in the next sprint's carry-forwards
+- [ ] Product Owner has verified all individual sub-task checkboxes natively in this document are mapped to ✅
 - [ ] `Docs/sprint{N}.md` status set to **Complete**
 ```
 

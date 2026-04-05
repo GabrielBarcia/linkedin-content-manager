@@ -17,12 +17,12 @@ services:
 
   backend:
     build:
-      context: ./backend
+      context: ./apps/backend
     container_name: styrvik_backend
     ports:
       - "8000:8000"
     volumes:
-      - ./backend:/app
+      - ./apps/backend:/app
       - ./Knowledge_Vault:/app/Knowledge_Vault
     environment:
       - DATABASE_URL=postgresql://postgres:postgres@db:5432/styrvik_engine
@@ -31,13 +31,13 @@ services:
 
   frontend:
     build:
-      context: ./frontend
+      context: ./apps/frontend
     container_name: styrvik_frontend
     ports:
       # Host 4001 mapped to Container 3000
       - "4001:3000"
     volumes:
-      - ./frontend:/app
+      - ./apps/frontend:/app
       # Do not override node_modules with local path
       - /app/node_modules
     depends_on:

@@ -1,7 +1,17 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from .db import create_pool
 
-app = FastAPI(title="Styrvik Engine API")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup
+    app.state.pool = await create_pool()
+    yield
+    # Shutdown
+    await app.state.pool.close()
+
+app = FastAPI(title="Styrvik Engine API", lifespan=lifespan)
 
 # Configure CORS for local Next.js instance
 app.add_middleware(
@@ -11,6 +21,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+from .routers import pipeline
+
+app.include_router(pipeline.router)
 
 @app.get("/api/v1/ping")
 async def ping():
