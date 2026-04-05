@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: styrvik_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-styrvik_engine}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Map schema.sql to initialization directory
+      - ./Docs/schema.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+    build:
+      context: ./backend
+    container_name: styrvik_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./Knowledge_Vault:/app/Knowledge_Vault
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/styrvik_engine
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: styrvik_frontend
+    ports:
+      # Host 4001 mapped to Container 3000
+      - "4001:3000"
+    volumes:
+      - ./frontend:/app
+      # Do not override node_modules with local path
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

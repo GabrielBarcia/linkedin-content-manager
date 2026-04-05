@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styrvik Content Engine - Flash Override</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .canvas-text { font-family: 'Merriweather', serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 h-screen flex flex-col overflow-hidden">
+
+    <!-- Global Header Navigation -->
+    <header class="bg-slate-800 border-b border-slate-700 w-full p-4 flex justify-between items-center shadow-md flex-shrink-0">
+        <div class="flex items-center space-x-4">
+            <h1 class="text-xl font-bold tracking-wider text-indigo-400">STYRVIK<span class="text-slate-100 font-light"> // ENGINE</span></h1>
+            <nav class="hidden md:flex space-x-4 ml-8">
+                <a href="dashboard.html" class="text-slate-400 hover:text-slate-200 transition-colors pb-1">Dashboard</a>
+                <a href="staging_board.html" class="text-slate-400 hover:text-slate-200 transition-colors pb-1">Staging Board</a>
+                <a href="knowledge_vault.html" class="text-slate-400 hover:text-slate-200 transition-colors pb-1">Knowledge Vault</a>
+                <a href="engine_settings.html" class="text-slate-400 hover:text-slate-200 transition-colors pb-1 flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Settings
+                </a>
+            </nav>
+        </div>
+        <div class="flex space-x-3 items-center">
+            <div class="text-xs text-slate-800 bg-amber-500 font-bold px-3 py-1 rounded border border-amber-400 flex items-center mr-3">
+                OVERRIDE ACTIVE
+            </div>
+            <div class="text-xs text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-700 flex items-center hidden sm:flex">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span> Engine Online
+            </div>
+            <img src="https://ui-avatars.com/api/?name=Gabriel+Barcia&background=4F46E5&color=fff" alt="User" class="w-8 h-8 rounded-full border border-slate-600">
+        </div>
+    </header>
+
+    <!-- Sub Header: Session Actions -->
+    <div class="bg-slate-800/80 border-b border-slate-700 px-6 py-2 flex justify-between items-center text-sm">
+        <span class="text-slate-300 flex items-center">
+            <svg class="w-4 h-4 mr-2 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            Active Session: <strong class="ml-1 text-amber-400">Flash News Override</strong>
+        </span>
+        <div class="flex space-x-3 items-center">
+            <a href="dashboard.html" class="text-slate-400 hover:text-white transition-colors mr-3">Cancel</a>
+            <a href="staging_board.html" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-1.5 rounded-lg font-medium flex items-center transition-colors shadow-lg shadow-emerald-500/20">
+                Push to Staging
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex flex-row h-full overflow-hidden">
+        
+        <!-- Left Pane: Instructions -->
+        <section class="w-1/4 flex flex-col border-r border-slate-700 bg-slate-800/50 p-6">
+            <h2 class="text-amber-400 font-bold mb-4 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                Unstructured Content Mode
+            </h2>
+            <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+                You have bypassed the AI Interviewer sequence. This mode is designed for rapid reactions to breaking news or dumping fully pre-written content.
+            </p>
+            <div class="bg-slate-900 border border-slate-700 rounded-lg p-4">
+                <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Notice</h3>
+                <ul class="text-sm text-slate-400 space-y-2">
+                    <li>• Context validation is disabled.</li>
+                    <li>• SLAY structure checking is disabled.</li>
+                    <li>• Content flows directly to the Staging Board for manual review and Sign-Off Strategy injection.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Right Pane: The Canvas -->
+        <section class="w-3/4 bg-slate-900 p-12 overflow-y-auto flex justify-center">
+            
+            <div class="w-full max-w-3xl h-full">
+                <textarea class="w-full h-full bg-transparent text-slate-200 text-xl leading-relaxed canvas-text resize-none focus:outline-none placeholder-slate-600" placeholder="Dump raw text, breaking news takes, or unstructured thoughts here..."></textarea>
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>

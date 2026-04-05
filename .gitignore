@@ -1,0 +1,25 @@
+.env
+.env.local
+.env.*
+
+# Node
+node_modules/
+dist/
+build/
+.next/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+src/backend/venv
+frontend/node_modules/
+backend/venv/
+
+# Docker
+.docker/
+
+# Protected Data Mounts
+/Knowledge_Vault/
+pgdata/
+*pgdata

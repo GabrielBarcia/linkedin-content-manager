@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styrvik Content Engine - Engine Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .code-editor { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 h-screen flex flex-col overflow-hidden">
+
+    <!-- Global Header Navigation -->
+    <header class="bg-slate-800 border-b border-slate-700 w-full p-4 flex justify-between items-center shadow-md shrink-0">
+        <div class="flex items-center space-x-4">
+            <h1 class="text-xl font-bold tracking-wider text-indigo-400">STYRVIK<span class="text-slate-100 font-light"> // ENGINE</span></h1>
+            <nav class="hidden md:flex space-x-4 ml-8">
+                <a href="dashboard.html" class="text-slate-400 hover:text-slate-200 transition-colors pb-1">Dashboard</a>
+                <a href="staging_board.html" class="text-slate-400 hover:text-slate-200 transition-colors pb-1">Staging Board</a>
+                <a href="knowledge_vault.html" class="text-slate-400 hover:text-slate-200 transition-colors pb-1">Knowledge Vault</a>
+                <a href="engine_settings.html" class="text-indigo-400 border-b-2 border-indigo-400 pb-1 font-medium flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Settings
+                </a>
+            </nav>
+        </div>
+        <div class="flex space-x-3 items-center">
+            <div class="text-xs text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-700 flex items-center">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 animate-pulse"></span> Engine Online
+            </div>
+            <img src="https://ui-avatars.com/api/?name=Gabriel+Barcia&background=4F46E5&color=fff" alt="User" class="w-8 h-8 rounded-full border border-slate-600">
+        </div>
+    </header>
+
+    <!-- Split Pane Workspace -->
+    <main class="flex flex-row h-full overflow-hidden">
+        
+        <!-- Left Pane: Configuration Browser -->
+        <aside class="w-1/4 flex flex-col border-r border-slate-700 bg-slate-800/80">
+            <div class="p-4 border-b border-slate-700 bg-slate-800/50 flex justify-between items-center shrink-0">
+                <h2 class="font-semibold text-sm text-slate-300 uppercase tracking-wider">Engine Configurations</h2>
+            </div>
+            
+            <div class="flex-grow p-4 overflow-y-auto space-y-4 text-sm">
+                
+                <!-- System Prompts Folder -->
+                <div>
+                    <h3 class="flex items-center text-slate-300 font-medium mb-2 cursor-pointer hover:text-indigo-400">
+                        <svg class="w-4 h-4 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path></svg>
+                        System_Prompts
+                    </h3>
+                    <ul class="pl-6 space-y-2 border-l border-slate-700 ml-2 mt-1 py-1">
+                        <li class="text-indigo-300 font-medium cursor-pointer flex items-center bg-indigo-500/10 px-2 py-1 rounded-md">
+                            <span class="mr-2 text-slate-500">⚙️</span> interview_prompt.md
+                        </li>
+                        <li class="text-slate-400 hover:text-slate-200 cursor-pointer flex items-center px-2 py-1">
+                            <span class="mr-2 text-slate-500">⚙️</span> formatting_rules.md
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Frameworks Folder -->
+                <div>
+                    <h3 class="flex items-center text-slate-300 font-medium mb-2 cursor-pointer hover:text-indigo-400">
+                        <svg class="w-4 h-4 mr-2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                        Framework_Library
+                    </h3>
+                    <ul class="pl-6 space-y-2 border-l border-slate-700 ml-2 mt-1 py-1">
+                        <li class="text-slate-400 hover:text-slate-200 cursor-pointer flex items-center px-2 py-1">
+                            <span class="mr-2 text-slate-500">🧱</span> slay_framework.md
+                        </li>
+                        <li class="text-slate-400 hover:text-slate-200 cursor-pointer flex items-center px-2 py-1">
+                            <span class="mr-2 text-slate-500">🧱</span> contrarian_list.md
+                        </li>
+                    </ul>
+                </div>
+
+                 <!-- Identity Protocol Folder -->
+                 <div>
+                    <h3 class="flex items-center text-slate-300 font-medium mb-2 cursor-pointer hover:text-indigo-400">
+                        <svg class="w-4 h-4 mr-2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                        Identity_Protocol
+                    </h3>
+                     <ul class="pl-6 space-y-2 border-l border-slate-700 ml-2 mt-1 py-1">
+                        <li class="text-slate-400 hover:text-slate-200 cursor-pointer flex items-center px-2 py-1">
+                            <span class="mr-2 text-slate-500">🎭</span> voice_rules.md
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="mt-8 p-4 bg-amber-500/10 border border-amber-500/20 rounded-lg text-xs text-amber-500 font-medium">
+                    Warning: Editing these files directly alters how the AI structures narrative logic and tone.
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- Right Pane: Text Editor -->
+        <section class="w-3/4 flex flex-col bg-slate-900 border-l border-slate-800">
+            <!-- File Header -->
+            <div class="px-6 py-3 border-b border-slate-700 bg-slate-800/30 flex justify-between items-center shrink-0">
+                <div class="flex items-center">
+                    <span class="text-slate-500 text-sm">System_Prompts / </span>
+                    <span class="text-slate-200 font-medium ml-2">interview_prompt.md</span>
+                </div>
+                <div class="flex space-x-3 items-center">
+                    <span class="text-xs text-amber-500 mr-2 border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 rounded">Unsaved Changes</span>
+                    <button class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-1.5 rounded-lg text-sm font-medium flex items-center transition-colors shadow-lg shadow-indigo-500/20">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                        Save Configuration
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editor Wrapper -->
+            <div class="flex-grow p-6 relative">
+                <!-- Line Numbers Mock -->
+                <div class="absolute left-0 top-0 bottom-0 w-12 bg-slate-900 border-r border-slate-800 text-slate-600 text-xs text-right pr-3 pt-6 code-editor space-y-[11px] leading-[1.5rem] select-none pointer-events-none">
+                    1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15
+                </div>
+                
+                <textarea class="w-full h-full bg-transparent text-slate-300 text-sm code-editor resize-none focus:outline-none pl-12 leading-[1.5rem]" spellcheck="false"># CORE INTERVIEW INSTRUCTION
+
+You are Styrvik's elite Content Interruption tool. 
+When the user selects a pillar, you must engage them in a conversational interview.
+
+## CONSTRAINTS
+1. You may only ask ONE question at a time. Do not overwhelm the user.
+2. The total length of the interview must be exactly 3 questions.
+3. If the user provides a one-word answer, you MUST push back and demand a specific example or metric.
+4. Focus your questions strictly on extracting proprietary, "in-the-trenches" business logic, not generic platitudes.
+5. Once all 3 questions are answered, immediately transition to generating the initial SLAY draft layout.
+
+DO NOT use emojis.
+DO NOT use the word "synergy" or "revolutionary".
+        </textarea>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
